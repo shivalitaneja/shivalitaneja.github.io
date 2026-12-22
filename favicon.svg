@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="House of Physio logo">
+  <!-- house -->
+  <path d="M13 45 L50 13 L87 45 M22 38 V63 M78 38 V63 M31 30 V23" fill="none" stroke="#1f4e7a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- heart on the chimney -->
+  <path transform="translate(0 -5)" d="M31 15.5 C29.6 13.6 26.6 14 26.6 16.6 C26.6 18.6 29 20.2 31 21.8 C33 20.2 35.4 18.6 35.4 16.6 C35.4 14 32.4 13.6 31 15.5 Z" fill="#1f4e7a"/>
+  <!-- figure -->
+  <circle cx="50" cy="35" r="7.5" fill="#45bfb1"/>
+  <path d="M29 66 C29 53 37 47.5 50 47.5 C63 47.5 71 53 71 66 C71 69 68 70 66 68 L64 66 L62.5 88 L37.5 88 L36 66 L34 68 C32 70 29 69 29 66 Z" fill="#45bfb1"/>
+  <!-- spine -->
+  <g fill="#fff">
+    <ellipse cx="50" cy="54" rx="3.6" ry="2.1"/>
+    <ellipse cx="50" cy="60" rx="3.9" ry="2.2"/>
+    <ellipse cx="50" cy="66" rx="4.1" ry="2.3"/>
+    <ellipse cx="50" cy="72" rx="4.3" ry="2.4"/>
+    <ellipse cx="50" cy="78.5" rx="4.5" ry="2.5"/>
+  </g>
+  <!-- cupped hands -->
+  <g fill="#1f4e7a">
+    <path d="M9 57 C7 70 15 83 30 89.5 L46 95 V86.5 C40 84.5 35 81 31.5 76 L25.5 66 C24 63.5 21 64 21.5 67 L23 72 C19 69 16 64 15.5 58 C15.2 55 9.5 54 9 57 Z"/>
+    <path d="M91 57 C93 70 85 83 70 89.5 L54 95 V86.5 C60 84.5 65 81 68.5 76 L74.5 66 C76 63.5 79 64 78.5 67 L77 72 C81 69 84 64 84.5 58 C84.8 55 90.5 54 91 57 Z"/>
+  </g>
+</svg>
