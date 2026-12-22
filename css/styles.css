@@ -11,14 +11,14 @@
   --paper: #fbf8f3;
   --ink: #1a2740;
   --ink-2: #2b3a57;
-  --muted: #5d6677;
-  --leaf: #3d6a4a;
+  --muted: #2f3a4e;
+  --leaf: #2d5638;
   --leaf-soft: #dfe8dc;
-  --clay: #a44a2e;
-  --clay-dark: #8a3b23;
+  --clay: #923d20;
+  --clay-dark: #7a311a;
 
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius: 22px;
   --wrap: 1200px;
@@ -72,6 +72,15 @@ h3 {
 
 h2 {
   font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+}
+
+/* Card-size headings: use the text-size cut of the serif, not the hairline
+   display cut, so the strokes stay solid at 25–32px. */
+h3 {
+  font-variation-settings: "opsz" 36;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
 }
 
 em {
@@ -184,7 +193,7 @@ p {
 }
 
 .stars {
-  color: #e0a43a;
+  color: #b8780c;
   letter-spacing: 2px;
 }
 
@@ -469,7 +478,6 @@ p {
   color: var(--sand);
   overflow: hidden;
   padding: 22px 0;
-  transform: rotate(-1.2deg) scale(1.02);
 }
 .marquee-track {
   display: flex;
@@ -479,13 +487,13 @@ p {
   animation: scroll 42s linear infinite;
   font-family: var(--serif);
   font-size: clamp(1.3rem, 2.4vw, 1.9rem);
-  font-weight: 300;
-  font-style: italic;
+  font-weight: 400;
   white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
 }
 .marquee-track i {
   font-style: normal;
-  color: var(--clay);
+  color: #e7a185;
   font-size: 0.8em;
 }
 @keyframes scroll {
@@ -538,6 +546,7 @@ p {
 .step {
   position: relative;
   background: var(--paper);
+  border: 1px solid rgba(26, 39, 64, 0.12);
   border-radius: var(--radius);
   padding: 30px 26px 32px;
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
@@ -560,7 +569,8 @@ p {
 .step p {
   color: var(--muted);
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
 }
 
 .techniques {
@@ -614,6 +624,7 @@ p {
 }
 .tcard {
   background: var(--paper);
+  border: 1px solid rgba(26, 39, 64, 0.12);
   border-radius: var(--radius);
   padding: 30px 28px 34px;
   min-height: 240px;
@@ -645,16 +656,23 @@ p {
   margin: 0;
   font-size: 0.98rem;
 }
-.tcard-feature {
-  background: var(--leaf);
-  color: var(--paper);
+.tcard-tag,
+.tcard p {
+  transition: background 0.4s, color 0.4s;
 }
-.tcard-feature .tcard-tag {
-  background: rgba(0, 0, 0, 0.22);
-  color: var(--paper);
-}
-.tcard-feature p {
-  color: rgba(251, 248, 243, 0.82);
+/* Green on hover, only where a pointer can hover (not on phones). */
+@media (hover: hover) {
+  .tcard:hover {
+    background: var(--leaf);
+    color: var(--paper);
+  }
+  .tcard:hover .tcard-tag {
+    background: rgba(0, 0, 0, 0.22);
+    color: var(--paper);
+  }
+  .tcard:hover p {
+    color: rgba(251, 248, 243, 0.96);
+  }
 }
 
 /* ---------- Stories ---------- */
@@ -722,7 +740,7 @@ p {
   background: var(--paper);
   border-radius: var(--radius);
   padding: 28px 28px 26px;
-  border: 1px solid rgba(26, 39, 64, 0.05);
+  border: 1px solid rgba(26, 39, 64, 0.12);
 }
 .q blockquote {
   margin: 0;
@@ -850,6 +868,59 @@ p {
   margin: 0;
 }
 
+/* ---------- FAQ ---------- */
+
+.faq-list {
+  max-width: 860px;
+  border-top: 1px solid var(--stone);
+}
+.faq-item {
+  border-bottom: 1px solid var(--stone);
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 4px;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary h3 {
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--clay);
+  border-bottom: 2px solid var(--clay);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.3s var(--ease);
+}
+.faq-item[open] summary::after {
+  transform: translateY(3px) rotate(-135deg);
+}
+.faq-item summary:hover h3 {
+  color: var(--clay);
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.faq-item p {
+  margin: 0 4px 26px;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
 /* ---------- Visit ---------- */
 
 .visit {
@@ -873,7 +944,7 @@ p {
   color: #e7a185;
 }
 .visit-lede {
-  color: rgba(251, 248, 243, 0.75);
+  color: rgba(251, 248, 243, 0.9);
   font-size: 1.08rem;
   max-width: 440px;
   margin-bottom: 34px;
@@ -981,6 +1052,205 @@ p {
 .js .reveal.in {
   opacity: 1;
   transform: none;
+}
+
+
+/* ---------- Theme toggle ---------- */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 39, 64, 0.18);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.theme-toggle:hover {
+  background: rgba(26, 39, 64, 0.07);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+[data-theme="dark"] .theme-toggle {
+  border-color: var(--line);
+}
+[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(241, 233, 222, 0.08);
+}
+
+/* Theme switch animation: the circle reveal runs in JS through the
+   View Transitions API; these keep the default cross-fade out of its way. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease !important;
+}
+
+/* ---------- Dark mode ---------- */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --sand: #131a24;
+  --sand-2: #19212d;
+  --stone: #2e3848;
+  --paper: #1c2431;
+  --ink: #f1e9de;
+  --ink-2: #ddd5c9;
+  --muted: #c4bdb2;
+  --leaf: #93c6a0;
+  --leaf-soft: #233629;
+  --clay: #ec9a78;
+  --clay-dark: #f3b197;
+  --line: rgba(241, 233, 222, 0.14);
+  --deep: #0c1118;
+}
+[data-theme="dark"] .nav.scrolled { background: rgba(19, 26, 36, 0.86); box-shadow: 0 1px 0 var(--line); }
+[data-theme="dark"] .nav-links a:hover { background: rgba(241, 233, 222, 0.08); }
+[data-theme="dark"] .brand-mark { background: #f1e9de; border-radius: 12px; padding: 4px; }
+[data-theme="dark"] .step, [data-theme="dark"] .tcard, [data-theme="dark"] .q { border-color: var(--line); }
+[data-theme="dark"] .creds li { border-color: var(--line); background: rgba(28, 36, 49, 0.7); }
+[data-theme="dark"] .techniques li { background: rgba(28, 36, 49, 0.6); }
+[data-theme="dark"] .rating, [data-theme="dark"] .hero-rating { background: rgba(28, 36, 49, 0.7); border-color: var(--line); }
+[data-theme="dark"] .stars { color: #e8b04a; }
+[data-theme="dark"] .btn-clay { background: #a2462a; color: #fff; }
+[data-theme="dark"] .btn-clay:hover { background: #b4512f; }
+[data-theme="dark"] .btn-ink, [data-theme="dark"] .btn-line:hover { background: var(--ink); color: var(--sand); }
+[data-theme="dark"] .marquee { background: var(--deep); color: var(--ink); border-block: 1px solid var(--line); }
+[data-theme="dark"] .visit-card { background: var(--deep); color: var(--ink); border: 1px solid var(--line); }
+[data-theme="dark"] .visit-card .btn-light, [data-theme="dark"] .btn-light { background: var(--ink); color: var(--sand); }
+@media (hover: hover) {
+  [data-theme="dark"] .tcard:hover { background: #234a31; color: #f1e9de; }
+  [data-theme="dark"] .tcard:hover h3 { color: #f1e9de; }
+  [data-theme="dark"] .tcard:hover .tcard-tag { background: rgba(0, 0, 0, 0.3); color: #f1e9de; }
+  [data-theme="dark"] .tcard:hover p { color: rgba(241, 233, 222, 0.95); }
+}
+[data-theme="dark"] .float-card { box-shadow: 0 20px 40px -20px rgba(0,0,0,.7); }
+[data-theme="dark"] .fab { background: #a2462a; box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.7); }
+[data-theme="dark"] .btn-clay { box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.7); }
+[data-theme="dark"] .tl-now::before { box-shadow: 0 0 0 5px var(--line); }
+[data-theme="dark"] .btn-line-light { color: var(--ink); border-color: rgba(241,233,222,.4); }
+[data-theme="dark"] .btn-line-light:hover { background: var(--ink); color: var(--sand); }
+
+
+/* ---------- Phone / tablet menu ---------- */
+
+.menu-toggle,
+.nav-call {
+  display: none;
+}
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 39, 64, 0.18);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-toggle path {
+  transition: transform 0.3s var(--ease), opacity 0.2s;
+  transform-origin: 12px 12px;
+}
+.nav.menu-open .menu-toggle .m1 { transform: translateY(5px) rotate(45deg); }
+.nav.menu-open .menu-toggle .m2 { opacity: 0; }
+.nav.menu-open .menu-toggle .m3 { transform: translateY(-5px) rotate(-45deg); }
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+[data-theme="dark"] .menu-toggle { border-color: var(--line); }
+
+@media (max-width: 1080px) {
+  .menu-toggle { display: inline-grid; }
+  .nav.menu-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: var(--gutter);
+    right: var(--gutter);
+    padding: 10px;
+    background: var(--paper);
+    border: 1px solid rgba(26, 39, 64, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 24px 48px -24px rgba(26, 39, 64, 0.45);
+  }
+  .nav.menu-open .nav-links a {
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    border-radius: 12px;
+  }
+  .nav.menu-open .nav-call {
+    display: block;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(26, 39, 64, 0.1);
+  }
+  .nav.menu-open .nav-call a {
+    color: var(--clay);
+    font-weight: 600;
+  }
+  [data-theme="dark"] .nav.menu-open .nav-links {
+    border-color: var(--line);
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8);
+  }
+  [data-theme="dark"] .nav.menu-open .nav-call { border-color: var(--line); }
+}
+
+.brand-text strong {
+  white-space: nowrap;
+}
+
+/* Keep long reading text to a comfortable line length when the
+   About section stacks to one column on tablets. */
+.journey p {
+  max-width: 52ch;
+}
+
+/* ---------- Visit card button ---------- */
+
+.visit-card .btn-clay {
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Line breaks ---------- */
+
+p,
+blockquote,
+li,
+figcaption,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* ---------- Responsive ---------- */

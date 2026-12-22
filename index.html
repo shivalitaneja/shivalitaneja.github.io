@@ -6,11 +6,23 @@
     <title>Dr. Shivali Taneja (PT) · Physiotherapist in Sector 143, Noida · House of Physio</title>
     <meta
       name="description"
-      content="Dr. Shivali Taneja (PT) — hands-on orthopaedic, sports and neuro physiotherapy at House of Physio, Gulshan Ikebana, Sector 143, Noida. Rated 4.9 on Google. Open 10 AM to 7 PM, every day."
+      content="Physiotherapy clinic in Sector 143, Noida. Dr. Shivali Taneja (PT) treats neck, back, knee, shoulder, sports and neuro problems with hands-on care at House of Physio, Gulshan Ikebana. Rated 4.9 on Google. Open daily, 10 AM to 7 PM."
     />
     <meta name="author" content="Dr. Shivali Taneja" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f4ede3" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Pick the theme before the page paints, so it never flashes light.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
     <meta name="geo.region" content="IN-UP" />
     <meta name="geo.placename" content="Noida" />
     <meta name="geo.position" content="28.5027962;77.4275983" />
@@ -45,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Figtree:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -59,7 +71,6 @@
             "@id": "https://www.shivalitaneja.in/#clinic",
             "name": "House of Physio",
             "alternateName": "House of Physiotherapy",
-            "description": "Women-led physiotherapy clinic in Sector 143, Noida offering hands-on orthopaedic, sports and neuro physiotherapy.",
             "url": "https://www.shivalitaneja.in/",
             "image": ["https://www.shivalitaneja.in/img/og-card.jpg", "https://www.shivalitaneja.in/img/shivali.jpg"],
             "logo": "https://www.shivalitaneja.in/img/logo.svg",
@@ -74,7 +85,20 @@
             },
             "geo": { "@type": "GeoCoordinates", "latitude": 28.5027962, "longitude": 77.4275983 },
             "hasMap": "https://maps.google.com/?cid=6326239819525917510",
-            "areaServed": ["Noida", "Greater Noida", "Delhi NCR"],
+            "areaServed": [
+              { "@type": "City", "name": "Noida" },
+              { "@type": "Place", "name": "Sector 143, Noida" },
+              { "@type": "Place", "name": "Sector 142, Noida" },
+              { "@type": "Place", "name": "Sector 144, Noida" },
+              { "@type": "Place", "name": "Sector 137, Noida" },
+              { "@type": "Place", "name": "Sector 168, Noida" },
+              { "@type": "Place", "name": "Noida–Greater Noida Expressway" },
+              { "@type": "City", "name": "Greater Noida" }
+            ],
+            "isAcceptingNewPatients": true,
+            "description": "Women-led physiotherapy clinic in Sector 143, Noida offering hands-on orthopaedic, sports and neuro physiotherapy. By appointment only; no walk-ins.",
+            "sameAs": ["https://maps.google.com/?cid=6326239819525917510"],
+            "keywords": "physiotherapy clinic in Noida, physiotherapist in Sector 143 Noida, back pain treatment Noida, sports injury physiotherapy Noida, neuro rehabilitation Noida",
             "medicalSpecialty": "PhysicalTherapy",
             "availableService": [
               { "@type": "MedicalTherapy", "name": "Orthopaedic physiotherapy for neck, shoulder and back pain" },
@@ -120,6 +144,68 @@
             "name": "Dr. Shivali Taneja (PT) · House of Physio",
             "inLanguage": "en-IN",
             "publisher": { "@id": "https://www.shivalitaneja.in/#clinic" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.shivalitaneja.in/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where is House of Physio in Noida?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "House of Physio is at H-105, Gulshan Ikebana, Sector 143, Noida, Uttar Pradesh 201304, just off the Noida–Greater Noida Expressway. It is easy to reach from nearby sectors such as 142, 144, 137 and 168."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the clinic timings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The clinic is open every day, including Saturday and Sunday, from 10 AM to 7 PM, by appointment only."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I book a physiotherapy session?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sessions are by appointment only; the clinic does not take walk-ins. Call or WhatsApp 085954 85956 and Dr. Shivali Taneja will ask about your problem and give you a time that suits you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What conditions does Dr. Shivali Taneja treat?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Neck and shoulder stiffness, frozen shoulder, lower back pain, slipped-disc symptoms, sciatica and nerve pain, knee and hip pain, tennis elbow, arthritis, gym and sports injuries, stroke recovery, rehab after fractures, joint replacements and ligament surgery, and balance and mobility problems in older adults."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the treatment only machine-based?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Treatment is manual therapy first: joint mobilisation, manipulation, soft-tissue work, Kinesio taping, cupping and lymphatic drainage, followed by a home exercise plan made for you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are Dr. Shivali Taneja's qualifications?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "She holds a Bachelor of Physiotherapy from the University of Delhi with first-class honours and a PGDM in Hospital and Health Management from IIHMR Delhi, trained at St. Stephen's Hospital, Delhi, and lists the credentials BPT, PGDM, SMT, DCPT, CMLD and CAPFC."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do patients say about House of Physio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "House of Physio is rated 4.9 out of 5 on Google from 19 patient reviews. Patients mention fast relief, careful listening, and treatment that is not dependent on machines."
+                }
+              }
+            ]
           }
         ]
       }
@@ -138,15 +224,26 @@
         </span>
       </a>
       <nav aria-label="Main">
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-links">
           <li><a href="#approach">Approach</a></li>
           <li><a href="#treat">What I treat</a></li>
           <li><a href="#stories">Stories</a></li>
           <li><a href="#journey">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#visit">Visit</a></li>
+          <li class="nav-call"><a href="tel:+918595485956">Call 085954 85956</a></li>
         </ul>
       </nav>
-      <a class="btn btn-ink nav-cta" href="tel:+918595485956">Book a session</a>
+      <div class="nav-actions">
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></g></svg>
+        </button>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        </button>
+        <a class="btn btn-ink nav-cta" href="tel:+918595485956">Book a session</a>
+      </div>
     </header>
 
     <main id="main">
@@ -245,29 +342,29 @@
         </div>
 
         <ol class="steps">
-          <li class="step reveal">
+          <li class="step">
             <span class="step-num">01</span>
             <h3>Listen</h3>
             <p>A full history of your pain — when it started, what makes it worse, what you've already tried.</p>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step-num">02</span>
             <h3>Assess</h3>
             <p>Hands-on tests of movement, strength and posture to find where the problem really sits.</p>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step-num">03</span>
             <h3>Treat</h3>
             <p>Manual therapy first: mobilisation, manipulation, taping, cupping and soft-tissue work.</p>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step-num">04</span>
             <h3>Teach</h3>
             <p>A home exercise plan made for you, so the relief lasts long after you leave the clinic.</p>
           </li>
         </ol>
 
-        <div class="techniques reveal">
+        <div class="techniques">
           <span class="tech-label">Techniques</span>
           <ul>
             <li>Manual therapy</li>
@@ -296,32 +393,32 @@
         </div>
 
         <div class="treat-grid">
-          <article class="tcard reveal">
+          <article class="tcard">
             <span class="tcard-tag">Orthopaedic</span>
             <h3>Neck, shoulder &amp; back</h3>
             <p>Stiff necks, frozen shoulders, desk-posture pain, slipped-disc symptoms and lower back pain.</p>
           </article>
-          <article class="tcard reveal">
+          <article class="tcard">
             <span class="tcard-tag">Orthopaedic</span>
             <h3>Joints &amp; limbs</h3>
             <p>Knee and hip pain, tennis elbow, wrist strain and arthritis that limits your day.</p>
           </article>
-          <article class="tcard reveal">
+          <article class="tcard">
             <span class="tcard-tag">Sports</span>
             <h3>Gym &amp; sports injuries</h3>
             <p>Sprains, AC joint and rotator-cuff injuries — and a safe path back to lifting and play.</p>
           </article>
-          <article class="tcard tcard-feature reveal">
+          <article class="tcard">
             <span class="tcard-tag">Neuro</span>
             <h3>Neuro rehabilitation</h3>
             <p>Stroke recovery, nerve pain and sciatica — patient, step-by-step work to rebuild movement and confidence.</p>
           </article>
-          <article class="tcard reveal">
+          <article class="tcard">
             <span class="tcard-tag">Recovery</span>
             <h3>After surgery</h3>
             <p>Structured rehab after fractures, joint replacements and ligament repairs.</p>
           </article>
-          <article class="tcard reveal">
+          <article class="tcard">
             <span class="tcard-tag">Care</span>
             <h3>Older adults</h3>
             <p>Gentle programmes for balance, strength and mobility, so everyday life stays easy.</p>
@@ -333,7 +430,7 @@
       <section class="section stories" id="stories">
         <div class="section-head center">
           <h2 class="reveal">In their own words.</h2>
-          <a class="big-rating reveal" href="https://maps.google.com/?cid=6326239819525917510" target="_blank" rel="noopener">
+          <a class="big-rating" href="https://maps.google.com/?cid=6326239819525917510" target="_blank" rel="noopener">
             <span class="big-num">4.9</span>
             <span class="big-meta"><span class="stars" aria-hidden="true">★★★★★</span>19 reviews on Google</span>
           </a>
@@ -350,39 +447,39 @@
         </figure>
 
         <div class="quotes">
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"I experienced significant improvement over the course of 6–7 visits, and my shoulder pain was relieved 99%."</blockquote>
             <figcaption>Archit G. · shoulder injury</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"I came in with acute tennis elbow pain and could barely lift anything. Within a few sessions, I saw significant improvement and am now back to my regular activities, including weight training."</blockquote>
             <figcaption>Mukesh K. · tennis elbow</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"I was not able to sit or stand for even an hour. … The pain is gone now with the help of therapy provided at House of Physio and home exercises."</blockquote>
             <figcaption>Divya S. · lower back pain</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"Best thing about her treatment is that it is not dependent on machines only."</blockquote>
             <figcaption>Sonal J.</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"Very dedicated, giving full support, attentive at every second. Me and my wife recovered from her treatment. She saved me from surgery option."</blockquote>
             <figcaption>Ajay C.</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"She not only treated my neck pain but also guided me with proper posture and exercises to prevent it in the future."</blockquote>
             <figcaption>Anushree V. · neck pain</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"In just one sitting, my shoulder pain was relieved significantly."</blockquote>
             <figcaption>Roli M. · shoulder pain</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"She takes the time to listen to her patients carefully and understand their concerns."</blockquote>
             <figcaption>Yukta M.</figcaption>
           </figure>
-          <figure class="q reveal">
+          <figure class="q">
             <blockquote>"Consulted for AC joint injury caused by bench press. Shivali heard problems and history very patiently. Her remedy exercises for injury worked quite fast."</blockquote>
             <figcaption>Deepesh M. · gym injury</figcaption>
           </figure>
@@ -410,24 +507,24 @@
             unhurried way with every patient.
           </p>
 
-          <dl class="facts reveal">
+          <dl class="facts">
             <div><dt>BPT</dt><dd>Delhi University<br />First-class honours</dd></div>
             <div><dt>PGDM</dt><dd>Hospital &amp; Health Mgmt<br />IIHMR Delhi</dd></div>
             <div><dt>2019</dt><dd>First clinical posting<br />St. Stephen's Hospital</dd></div>
           </dl>
 
-          <div class="cred-block reveal">
+          <div class="cred-block">
             <span class="tech-label">Qualifications</span>
             <ul class="creds"><li>BPT</li><li>PGDM</li><li>SMT</li><li>DCPT</li><li>CMLD</li><li>CAPFC</li></ul>
           </div>
 
-          <a class="link-arrow reveal" href="https://www.linkedin.com/in/shivalitaneja/" target="_blank" rel="noopener">
+          <a class="link-arrow" href="https://www.linkedin.com/in/shivalitaneja/" target="_blank" rel="noopener">
             View LinkedIn profile <span aria-hidden="true">→</span>
           </a>
         </div>
 
         <ol class="timeline">
-          <li class="tl reveal tl-now">
+          <li class="tl tl-now">
             <span class="tl-year">Now</span>
             <div>
               <h3>Founder &amp; Physiotherapist</h3>
@@ -435,7 +532,7 @@
               <p>Hands-on orthopaedic, sports and neuro physiotherapy, seven days a week.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2024</span>
             <div>
               <h3>Consultant</h3>
@@ -443,7 +540,7 @@
               <p>Research on climate-resilient health systems across Rajasthan, Uttarakhand and Odisha.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2022–24</span>
             <div>
               <h3>Postgraduate, Health Management</h3>
@@ -451,7 +548,7 @@
               <p>Dissertation on the role of artificial intelligence in Indian hospitals.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2023</span>
             <div>
               <h3>Research Officer</h3>
@@ -459,7 +556,7 @@
               <p>Lifestyle intervention to reduce hypertension among Delhi's urban poor, working with ASHA workers.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2021–22</span>
             <div>
               <h3>Clinical Investigator</h3>
@@ -467,7 +564,7 @@
               <p>Clinical review of medical claims against CPT, diagnosis codes and CMS guidelines.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2020–21</span>
             <div>
               <h3>Physiotherapist</h3>
@@ -475,7 +572,7 @@
               <p>Individual treatment plans in the clinic and in patients' homes across Delhi.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2019–20</span>
             <div>
               <h3>Physiotherapy Intern</h3>
@@ -483,7 +580,7 @@
               <p>Inpatient and outpatient care, including infants and toddlers with special needs.</p>
             </div>
           </li>
-          <li class="tl reveal">
+          <li class="tl">
             <span class="tl-year">2015–19</span>
             <div>
               <h3>Bachelor of Physiotherapy</h3>
@@ -495,11 +592,48 @@
       </section>
 
       <!-- VISIT -->
+      <section class="section faq" id="faq">
+        <div class="section-head">
+          <h2 class="reveal">Questions, answered.</h2>
+          <p class="section-sub reveal">The things people usually ask before their first visit.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><h3>Where is House of Physio in Noida?</h3></summary>
+            <p>House of Physio is at H-105, Gulshan Ikebana, Sector 143, Noida, Uttar Pradesh 201304, just off the Noida–Greater Noida Expressway. It is easy to reach from nearby sectors such as 142, 144, 137 and 168.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>What are the clinic timings?</h3></summary>
+            <p>The clinic is open every day, including Saturday and Sunday, from 10 AM to 7 PM, by appointment only.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>How do I book a physiotherapy session?</h3></summary>
+            <p>Sessions are by appointment only; the clinic does not take walk-ins. Call or WhatsApp 085954 85956 and Dr. Shivali Taneja will ask about your problem and give you a time that suits you.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>What conditions does Dr. Shivali Taneja treat?</h3></summary>
+            <p>Neck and shoulder stiffness, frozen shoulder, lower back pain, slipped-disc symptoms, sciatica and nerve pain, knee and hip pain, tennis elbow, arthritis, gym and sports injuries, stroke recovery, rehab after fractures, joint replacements and ligament surgery, and balance and mobility problems in older adults.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Is the treatment only machine-based?</h3></summary>
+            <p>No. Treatment is manual therapy first: joint mobilisation, manipulation, soft-tissue work, Kinesio taping, cupping and lymphatic drainage, followed by a home exercise plan made for you.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>What are Dr. Shivali Taneja&#x27;s qualifications?</h3></summary>
+            <p>She holds a Bachelor of Physiotherapy from the University of Delhi with first-class honours and a PGDM in Hospital and Health Management from IIHMR Delhi, trained at St. Stephen&#x27;s Hospital, Delhi, and lists the credentials BPT, PGDM, SMT, DCPT, CMLD and CAPFC.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>What do patients say about House of Physio?</h3></summary>
+            <p>House of Physio is rated 4.9 out of 5 on Google from 19 patient reviews. Patients mention fast relief, careful listening, and treatment that is not dependent on machines.</p>
+          </details>
+        </div>
+      </section>
+
       <section class="section visit" id="visit">
         <div class="visit-card reveal">
           <div class="visit-copy">
             <h2>Your first step back to <em>moving well.</em></h2>
-            <p class="visit-lede">Call or message to book a session. Walk in with the pain; walk out with a plan.</p>
+            <p class="visit-lede">Sessions are by appointment only, with no walk-ins. Call or WhatsApp to book a time that suits you.</p>
 
             <dl class="visit-info">
               <div>
@@ -508,7 +642,7 @@
               </div>
               <div>
                 <dt>Hours</dt>
-                <dd>Every day<br />10:00 AM – 7:00 PM</dd>
+                <dd>Every day<br />10:00 AM – 7:00 PM<br />By appointment only</dd>
               </div>
               <div>
                 <dt>Phone</dt>
